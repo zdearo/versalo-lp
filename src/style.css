@@ -231,55 +231,41 @@ h3 {
   line-height: 1.1;
 }
 article p,
-.offer p:last-child,
 [role="status"] {
   font-size: clamp(17px, 1.3vw, 18px);
   line-height: 1.42;
   max-width: 36ch;
   margin-top: 14px;
 }
-#pricing {
-  background: var(--ink);
-  padding: clamp(42px, 7vw, 110px) 4vw;
-}
-.plan {
-  display: grid;
-  max-width: 1160px;
-  margin: auto;
-  background: var(--sky);
-  border-radius: 26px;
-  grid-template-columns: 1fr 1fr;
-  gap: 0;
-  overflow: clip;
-}
-.offer,
-#signup {
-  padding: clamp(24px, 4.3vw, 66px);
-}
-.offer {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-.offer h2 {
-  font-size: clamp(32px, 3.1vw, 43px);
-}
-.price {
-  font-size: clamp(80px, 7vw, 104px);
-  font-weight: 900;
-  letter-spacing: -0.055em;
-  line-height: 1.1;
-}
-.price span {
-  font-size: 0.27em;
-  letter-spacing: -0.03em;
+#translation {
+  scroll-margin-block: 25vh;
 }
 #signup {
   background: white;
+  --inset: clamp(28px, 3.3vw, 48px);
+  padding: var(--inset);
+  border-radius: 26px;
   scroll-margin-top: 15vh;
 }
+#signup h3 {
+  font-size: clamp(28px, 2.6vw, 38px);
+}
+#signup h3::after {
+  content: "";
+  display: block;
+  height: 26px;
+  margin: 12px calc(-1 * var(--inset)) 0;
+  background:
+    radial-gradient(circle at left, var(--sky) 12px, transparent 13px),
+    radial-gradient(circle at right, var(--sky) 12px, transparent 13px),
+    repeating-linear-gradient(to right, #b8d2e4 0 7px, transparent 7px 14px)
+      center / 100% 2px no-repeat;
+}
+input::placeholder {
+  color: #62718a;
+}
 form {
-  margin-top: 28px;
+  margin-top: 12px;
   display: grid;
   gap: 18px;
 }
@@ -318,16 +304,6 @@ button:disabled {
   opacity: 0.65;
   cursor: wait;
 }
-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 30px 4vw;
-  font-weight: 700;
-}
-footer .brand {
-  font-size: 30px;
-}
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
@@ -349,14 +325,8 @@ footer .brand {
 }
 @media (min-width: 1001px) {
   .hero,
-  .wrap,
-  footer {
+  .wrap {
     width: 94%;
-  }
-  footer {
-    margin: auto;
-    max-width: 1320px;
-    padding-inline: min(3.3vw, 44px);
   }
   .pitch {
     width: 46%;
@@ -492,19 +462,12 @@ footer .brand {
   h2 {
     font-size: clamp(38px, 10.5vw, 56px);
   }
-  .plan {
-    grid-template-columns: 1fr;
-  }
   article p {
     max-width: 55ch;
     margin-top: 8px;
   }
-  .offer,
   #signup {
-    padding: 30px 6vw;
-  }
-  footer .brand {
-    font-size: 24px;
+    --inset: 6vw;
   }
 }
 

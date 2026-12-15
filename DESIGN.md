@@ -45,7 +45,7 @@ rounded:
   illustration: "18px"
 spacing:
   form-gap: "18px"
-  panel-inset: "clamp(24px, 4.3vw, 66px)"
+  panel-inset: "clamp(28px, 3.3vw, 48px)"
 components:
   button-primary:
     backgroundColor: "{colors.ink}"
@@ -67,7 +67,7 @@ components:
 
 Generously spaced lettering shares a sky blue background with a single product photograph. The folded V and heavy wordmark anchor the page. A white product tag connects the image to a working translation example.
 
-Three benefit illustrations follow the same bag from its translated name through a strap detail to a French cart button. The offer and signup form share one continuous panel.
+Three benefit illustrations follow the same bag from its translated name through a strap detail to a French cart button. A tilted orange price tag hangs beside a white signup slip. A navy footer groups the brand, page links and common questions.
 
 **Key Characteristics:**
 
@@ -77,7 +77,7 @@ Three benefit illustrations follow the same bag from its translated name through
 
 ## Colors
 
-Navy ink carries text, primary actions, selected languages and the pricing backdrop. Sky blue connects the photograph and offer. White supports reading and data entry. Pale blue distinguishes the demo cart. Burnt orange marks keyboard focus and dark red marks invalid input.
+Navy ink carries text, primary actions, selected languages and the footer backdrop. Sky blue connects the photograph and offer. White supports reading and data entry. Pale blue distinguishes the demo cart. Burnt orange marks keyboard focus and dark red marks invalid input.
 
 ## Typography
 
@@ -85,7 +85,7 @@ Use Figtree Variable throughout. Display type and the plan price share the heavi
 
 ## Layout
 
-Center the content within 1320px. The three benefit columns use a fluid gap from 20px to 36px. The pricing panel spans up to 1160px with equal halves. At 1000px and below the product tag widens to 42%. At 760px and below, use 5% hero gutters, place the full-width tag over the photograph’s lower edge, stack both grids and retain only the header signup action beside the wordmark.
+Center the content within 1320px. The three benefit columns use a fluid gap from 20px to 36px. The pricing section pairs two equal columns within 1120px. On smaller screens the price comes first. At 1000px and below the product tag widens to 42%. At 760px and below, use 5% hero gutters, place the full-width tag over the photograph’s lower edge, stack both grids and retain only the header signup action beside the wordmark.
 
 ## Elevation & Depth
 
@@ -93,7 +93,7 @@ Center the content within 1320px. The three benefit columns use a fluid gap from
 
 ## Shapes
 
-Round the outside of the pricing panel and keep its internal seam straight. Give fields and primary buttons tighter corners. Use a pill outline for the header action and rounded strokes for directional arrows.
+Round the signup slip and place a perforated rule with semicircular cutouts beneath its title. Give fields and primary buttons tighter corners. Use a pill outline for the header action and rounded strokes for directional arrows.
 
 ## Components
 

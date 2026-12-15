@@ -31,7 +31,7 @@ export default function Demo() {
   const [added, setAdded] = useState(false);
   const [, name, detail, buy, confirmation] = examples[language];
   return (
-    <section className="tag" aria-label="Example storefront">
+    <section id="translation" className="tag" aria-label="Example storefront">
       <svg
         className="curl"
         viewBox="0 0 90 90"

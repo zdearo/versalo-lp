@@ -74,3 +74,32 @@ test("storefront changes language without submitting a lead", async ({
     await page.evaluate(() => Reflect.get(window, "dataLayer")),
   ).toBeUndefined();
 });
+
+test("footer questions and section links work with a keyboard", async ({
+  page,
+}) => {
+  await page.goto("./");
+  const footer = page.getByRole("contentinfo");
+  await footer.scrollIntoViewIfNeeded();
+  await expect(footer.locator("details")).toHaveCount(3);
+  for (const item of await footer.locator("details").all()) {
+    const summary = item.locator("summary");
+    await summary.press("Enter");
+    await expect(item.locator("p")).toBeVisible();
+    await summary.press("Enter");
+    await expect(item.locator("p")).toBeHidden();
+  }
+  for (const target of [
+    "translation",
+    "benefits",
+    "pricing",
+    "signup",
+    "top",
+  ]) {
+    const link = footer.locator(`a[href="#${target}"]`).last();
+    await link.scrollIntoViewIfNeeded();
+    await link.press("Enter");
+    await expect(page).toHaveURL(new RegExp("#" + target + "$"));
+    await expect(page.locator("#" + target)).toBeInViewport();
+  }
+});

@@ -1,0 +1,192 @@
+---
+import Arrow from "./Arrow.astro";
+const questions = [
+  [
+    "How does Versalo work?",
+    "Write your listings in Shopify, then use Versalo to translate your storefront in one click. Shoppers can read product details and cart buttons in their language.",
+  ],
+  [
+    "Does Starter include all 30 languages?",
+    "Yes. The $19 monthly price covers all 30 languages.",
+  ],
+  [
+    "Can I see a translation before I sign up?",
+    "Yes. Switch between English, French and Spanish in the sample storefront to see the product name, description and cart button change.",
+  ],
+];
+---
+
+<footer>
+  <div class="wrap">
+    <div class="columns">
+      <div class="identity">
+        <a href="#top" class="brand">
+          <svg viewBox="0 0 68 46" aria-hidden="true">
+            <path fill="currentColor" d="M0 4h26l21 36-23 5Z" />
+            <path fill="var(--sky)" d="M24 45 43 2 68 0 47 40Z" />
+          </svg>
+          Versalo
+        </a>
+        <p>
+          One Shopify store.
+          <br />
+          30 ways to say hello.
+        </p>
+      </div>
+      <div class="links" role="navigation" aria-label="Footer">
+        <h2>Explore</h2>
+        <a href="#translation">Try a translation</a>
+        <a href="#benefits">Benefits</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#signup">Sign up</a>
+      </div>
+      <section aria-labelledby="questions">
+        <h2 id="questions">Common questions</h2>
+        {questions.map(([question, answer]) => (
+          <details>
+            <summary>
+              {question}
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 18 18"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path d="M1 9h16" />
+                <path d="M9 1v16" />
+              </svg>
+            </summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+      </section>
+    </div>
+    <div class="bottom">
+      <small>© {new Date().getFullYear()} Versalo</small>
+      <a href="#top">
+        Back to top <Arrow angle={-90} />
+      </a>
+    </div>
+  </div>
+</footer>
+<style>
+  footer {
+    background: var(--ink);
+    color: white;
+  }
+  footer .wrap {
+    padding-block: clamp(48px, 5vw, 80px) 28px;
+  }
+  .columns {
+    display: grid;
+    grid-template-columns: 1fr 0.75fr 1.65fr;
+    gap: 4vw;
+  }
+  .brand {
+    font-size: clamp(32px, 3vw, 44px);
+  }
+  .brand svg {
+    width: 1.45em;
+  }
+  footer a {
+    width: fit-content;
+  }
+  footer a:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid #ff7324;
+    outline-offset: 4px;
+  }
+  .identity p {
+    color: var(--sky);
+    margin-top: 20px;
+    font-size: clamp(19px, 1.65vw, 24px);
+    line-height: 1.26;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+  h2 {
+    font-size: 19px;
+    letter-spacing: -0.015em;
+    color: var(--sky);
+    margin-bottom: 20px;
+  }
+  .links a {
+    margin-top: 14px;
+  }
+  .links a,
+  summary,
+  .bottom a {
+    font-weight: 650;
+    font-size: 17px;
+  }
+  details {
+    border-bottom: 1px solid #ffffff40;
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    list-style: none;
+    cursor: pointer;
+    padding: 16px 0;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:hover {
+    color: var(--sky);
+  }
+  summary svg {
+    flex: none;
+    color: var(--sky);
+  }
+  details[open] path:last-child {
+    display: none;
+  }
+  details p {
+    color: #dbf2ff;
+    line-height: 1.55;
+    padding-bottom: 20px;
+    max-width: 54ch;
+  }
+  .bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: clamp(40px, 5vw, 72px);
+    padding-top: 24px;
+    border-top: 1px solid #ffffff40;
+  }
+  small {
+    font-size: 15px;
+    color: var(--sky);
+  }
+  @media (max-width: 900px) {
+    .columns {
+      grid-template-columns: 1.3fr 1fr;
+      row-gap: 38px;
+    }
+    section {
+      grid-column: 1/-1;
+    }
+  }
+  @media (max-width: 480px) {
+    .brand {
+      font-size: 25px;
+    }
+    .identity p {
+      font-size: 16px;
+    }
+    .links a,
+    .bottom a,
+    summary {
+      font-size: 16px;
+    }
+    h2 {
+      font-size: 17px;
+    }
+  }
+</style>

@@ -43,6 +43,9 @@ export default function Signup() {
               <input
                 id={field}
                 type={field === "email" ? "email" : "text"}
+                placeholder={
+                  field === "name" ? "Alex Rivera" : "alex@example.com"
+                }
                 autoComplete={field}
                 name={field}
                 required
@@ -59,7 +62,7 @@ export default function Signup() {
             </div>
           ))}
           <button type="submit" disabled={!ready} className="cta">
-            Sign up{" "}
+            Get started{" "}
             <svg
               width="1em"
               height="1em"

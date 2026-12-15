@@ -2,7 +2,8 @@
 import bag from "../../assets/plates/bag.png";
 import { Image } from "astro:assets";
 import Arrow from "../components/Arrow.astro";
-import Signup from "../components/Signup";
+import Pricing from "../components/Pricing.astro";
+import Footer from "../components/Footer.astro";
 import Benefits from "../components/Benefits.astro";
 import Demo from "../components/Demo";
 import "@fontsource-variable/figtree";
@@ -81,27 +82,8 @@ const mark = import.meta.env.BASE_URL + "mark.svg";
         </div>
       </div>
       <Benefits />
-      <section id="pricing" aria-label="Pricing">
-        <div class="plan">
-          <div class="offer">
-            <h2>Starter</h2>
-            <p class="price">
-              $19<span>/month</span>
-            </p>
-            <p>One-click translation for your Shopify store in 30 languages.</p>
-          </div>
-          <Signup client:load />
-        </div>
-      </section>
+      <Pricing />
     </main>
-    <footer>
-      <a class="brand" href="#top">
-        <img src={mark} width="68" height="46" alt="" />
-        Versalo
-      </a>
-      <a href="#top">
-        Back to top <Arrow angle={-90} />
-      </a>
-    </footer>
+    <Footer />
   </body>
 </html>
