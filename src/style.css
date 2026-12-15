@@ -386,6 +386,9 @@ button:disabled {
     padding: 0.52em 1em;
   }
   .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 560px;
     aspect-ratio: auto;
     padding: 18px 5% 26px;
   }
@@ -426,17 +429,19 @@ button:disabled {
     min-height: 49px;
   }
   .bag {
-    width: 110%;
-    right: -7%;
-    top: auto;
-    bottom: 70px;
+    /* Keep the strap below the CTA even when the translation wraps. */
+    position: relative;
+    grid-row: 3;
+    width: 118%;
+    inset: auto;
+    margin: -5cqw 0 0 -8%;
   }
   .tag {
     width: 100%;
     position: relative;
     right: auto;
     bottom: auto;
-    margin-top: 75cqw;
+    margin-top: -38cqw;
     padding: 11px 16px 14px;
     font-size: clamp(16px, 4.8cqw, 22px);
     border-radius: 18px;

@@ -4,7 +4,9 @@ export function validate(name: string, email: string) {
   const address = email.trim();
   if (!address) errors.email = "Enter your email address.";
   else if (
-    !/^[^\s@.]+(?:\.[^\s@.]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/i.test(
+    address.length > 254 ||
+    address.indexOf("@") > 64 ||
+    !/^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i.test(
       address,
     )
   ) {

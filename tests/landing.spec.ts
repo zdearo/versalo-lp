@@ -32,10 +32,27 @@ test("merchant can correct errors and sign up exactly once without navigation", 
   await expect(name).toHaveAttribute("aria-invalid", "true");
   await expect(email).toHaveAttribute("aria-invalid", "true");
   await fits();
-  await name.fill("Alex");
-  await email.press("Enter");
-  await expect(email).toBeFocused();
+  await email.fill("alex@example.com");
+  await submit.click();
+  await expect(page.locator("#name-error")).toBeVisible();
   expect(await events()).toEqual([{ event: "existing" }]);
+
+  await name.fill("Alex");
+  for (const invalid of [
+    "",
+    "missing-at-sign",
+    "a@shop",
+    "a..b@example.com",
+    "a,b@example.com",
+    "a@-shop.com",
+  ]) {
+    await email.fill(invalid);
+    await email.press("Enter");
+    await expect(email).toBeFocused();
+    await expect(page.locator("#email-error")).toBeVisible();
+    await expect(page.getByRole("status")).toBeHidden();
+    expect(await events()).toEqual([{ event: "existing" }]);
+  }
   await email.fill("alex@example.com");
   const initialTime = await page.evaluate(() => performance.timeOrigin);
   await email.press("Enter");
@@ -102,4 +119,35 @@ test("footer questions and section links work with a keyboard", async ({
     await expect(page).toHaveURL(new RegExp("#" + target + "$"));
     await expect(page.locator("#" + target)).toBeInViewport();
   }
+});
+
+test("mobile content fits the viewport through language and FAQ changes", async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== "phone", "Mobile layout");
+  await page.goto("./", { waitUntil: "networkidle" });
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [320, 375, 390, 430, 540, 760, 844]) {
+    await page.setViewportSize({ width, height: width >= 540 ? 390 : 844 });
+    for (const language of ["Español", "English", "Français"]) {
+      await page.getByRole("button", { name: language }).click();
+      const dimensions = await page.evaluate(() => {
+        const root = document.documentElement;
+        return [root.clientWidth, root.scrollWidth, document.body.scrollWidth];
+      });
+      expect(dimensions).toEqual([width, width, width]);
+    }
+    if (width <= 760) {
+      const bag = await page.locator(".bag").boundingBox();
+      const cta = await page.locator(".action").boundingBox();
+      // The top 7% of the bag photo is empty background.
+      expect(bag!.y + bag!.height * 0.07).toBeGreaterThan(cta!.y + cta!.height);
+    }
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const summary of await page.locator("summary").all())
+    await summary.click();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    390,
+  );
 });
