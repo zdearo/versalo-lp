@@ -56,6 +56,8 @@ test("storefront changes language without submitting a lead", async ({
 }) => {
   await page.goto("./", { waitUntil: "networkidle" });
   const demo = page.getByRole("region", { name: "Example storefront" });
+  await expect(demo).not.toContainText("Demo cart");
+  await expect(page.locator("#benefits article")).toHaveCount(3);
   for (const [language, product, action] of [
     ["English", "Crescent bag", "Add to cart"],
     ["Español", "Bolso media luna", "Añadir al carrito"],

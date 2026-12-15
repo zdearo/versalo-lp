@@ -65,29 +65,26 @@ export default function Demo() {
             <span>$49</span>
           </strong>
           <p key={detail}>{detail}</p>
-          <div className="cart">
-            <small lang="en">Demo cart</small>
-            <button
-              type="button"
-              aria-pressed={added}
-              onClick={() => setAdded(!added)}
-            >
-              {added && (
-                <svg
-                  width="1em"
-                  height="1em"
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="3"
-                >
-                  <path d="m3 12 6 6 12-12" />
-                </svg>
-              )}
-              {added ? confirmation : buy}
-            </button>
-          </div>
+          <button
+            type="button"
+            aria-pressed={added}
+            onClick={() => setAdded(!added)}
+          >
+            {added && (
+              <svg
+                width="1em"
+                height="1em"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="3"
+              >
+                <path d="m3 12 6 6 12-12" />
+              </svg>
+            )}
+            {added ? confirmation : buy}
+          </button>
         </div>
       </div>
     </section>

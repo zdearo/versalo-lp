@@ -1,0 +1,185 @@
+---
+import { Image } from "astro:assets";
+import bag from "../../assets/plates/bag.png";
+---
+
+<section id="benefits" class="wrap">
+  <h2>Your store, in their words</h2>
+  <div class="benefits">
+    <article>
+      <div class="visual names">
+        <span lang="en">Crescent bag</span>
+        <span lang="fr">Sac croissant</span>
+        <span lang="es">Bolso media luna</span>
+      </div>
+      <h3>One listing, 30 languages</h3>
+      <p>
+        Write your listings once in Shopify. Versalo translates your whole
+        catalog in one click.
+      </p>
+    </article>
+    <article>
+      <div class="visual detail">
+        <Image src={bag} format="webp" quality={87} alt="" loading="lazy" />
+        <span lang="es">Correa ajustable</span>
+      </div>
+      <h3>Answer “Will it fit?”</h3>
+      <p>
+        A shopper in Madrid can see that the strap adjusts without leaving your
+        product page to look up a word.
+      </p>
+    </article>
+    <article>
+      <div class="visual purchase">
+        <span lang="fr">
+          <svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 7h16l1 14H3L4 7Zm4 3V6a4 4 0 1 1 8 0v4" />
+          </svg>
+          Ajouter au panier
+        </span>
+        <svg class="pointer" viewBox="0 0 64 72" aria-hidden="true">
+          <path
+            d="M8 5 57 39 34 42 21 63Z"
+            fill="#ff7324"
+            stroke="var(--ink)"
+            stroke-width="4"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+      <h3>Make the next click clear</h3>
+      <p>
+        If shoppers browse in French, they can add the bag to their cart in
+        French, too.
+      </p>
+    </article>
+  </div>
+</section>
+
+<style>
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  .benefits {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(20px, 2.25vw, 36px);
+    margin-top: clamp(32px, 3.25vw, 48px);
+  }
+  .visual {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    container-type: inline-size;
+    aspect-ratio: 1.72;
+    margin-bottom: 24px;
+    border-radius: 18px;
+    background: var(--sky);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+  }
+  .names span {
+    position: absolute;
+    font-size: 6.4cqw;
+    border-radius: 0.44em;
+    padding: 0.44em 0.85em;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+  .names span:first-child {
+    background: white;
+    transform: translate(-21%, -105%) rotate(-6deg);
+  }
+  .names span:nth-child(2) {
+    background: var(--ink);
+    color: white;
+    transform: translate(19%, 0%) rotate(4deg);
+  }
+  .names span:last-child {
+    background: #ff7324;
+    transform: translate(-5%, 105%) rotate(-4deg);
+  }
+  .detail img {
+    position: absolute;
+    width: 215%;
+    height: auto;
+    left: -73%;
+    top: -77%;
+    z-index: -1;
+  }
+  .detail span {
+    position: absolute;
+    bottom: 10%;
+    left: 7%;
+    background: white;
+    font-size: 5cqw;
+    border-radius: 0.44em;
+    padding: 0.48em 0.75em;
+  }
+  .detail span::before,
+  .detail span::after {
+    content: "";
+    position: absolute;
+    background: white;
+    left: 78%;
+    bottom: 100%;
+    width: 2px;
+    height: 17cqw;
+    transform-origin: bottom;
+    transform: rotate(32deg);
+  }
+  .detail span::after {
+    width: 3cqw;
+    height: 3cqw;
+    border-radius: 50%;
+    transform: translate(calc(9cqw - 50%), -13cqw);
+  }
+  .purchase {
+    background: var(--ink);
+  }
+  .purchase span {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    background: white;
+    font-size: 6cqw;
+    padding: 0.8em 1.05em;
+    border-radius: 0.44em;
+    transform: rotate(-6deg);
+  }
+  .purchase span svg {
+    width: 1.12em;
+  }
+  .pointer {
+    position: absolute;
+    width: 17%;
+    left: 68%;
+    top: 53%;
+  }
+  @media (min-width: 761px) and (max-width: 1100px) {
+    h3 {
+      min-height: 2.2em;
+    }
+  }
+  @media (max-width: 760px) {
+    .benefits {
+      grid-template-columns: 1fr;
+      gap: 38px;
+    }
+    .visual {
+      margin-bottom: 18px;
+      max-height: 340px;
+    }
+  }
+</style>

@@ -3,6 +3,7 @@ import bag from "../../assets/plates/bag.png";
 import { Image } from "astro:assets";
 import Arrow from "../components/Arrow.astro";
 import Signup from "../components/Signup";
+import Benefits from "../components/Benefits.astro";
 import Demo from "../components/Demo";
 import "@fontsource-variable/figtree";
 import "../style.css";
@@ -79,32 +80,7 @@ const mark = import.meta.env.BASE_URL + "mark.svg";
           <Demo client:load />
         </div>
       </div>
-      <section id="benefits" class="wrap">
-        <h2>One store, many languages</h2>
-        <div class="benefits">
-          <article>
-            <h3>Write it once</h3>
-            <p>
-              Start with the product copy you already have. One click translates
-              your Shopify store into 30 languages.
-            </p>
-          </article>
-          <article>
-            <h3>Make the details clear</h3>
-            <p>
-              Let shoppers read about fit, materials and care in their own
-              language before they choose.
-            </p>
-          </article>
-          <article>
-            <h3>Keep shopping simple</h3>
-            <p>
-              Give customers familiar words for the next step, from reading a
-              product description to adding it to their cart.
-            </p>
-          </article>
-        </div>
-      </section>
+      <Benefits />
       <section id="pricing" aria-label="Pricing">
         <div class="plan">
           <div class="offer">

@@ -5,6 +5,7 @@ colors:
   ink: "#091735"
   ink-hover: "#233d72"
   sky: "#c0eaff"
+  orange: "#ff7324"
   paper: "#fff"
   demo: "#dbf2ff"
   focus: "#cb4300"
@@ -41,6 +42,7 @@ rounded:
   action: "0.44em"
   field: "9px"
   panel: "26px"
+  illustration: "18px"
 spacing:
   form-gap: "18px"
   panel-inset: "clamp(24px, 4.3vw, 66px)"
@@ -65,7 +67,7 @@ components:
 
 Generously spaced lettering shares a sky blue background with a single product photograph. The folded V and heavy wordmark anchor the page. A white product tag connects the image to a working translation example.
 
-Below the photograph, thin rules and generous space separate short passages. The offer and signup form share one continuous panel.
+Three benefit illustrations follow the same bag from its translated name through a strap detail to a French cart button. The offer and signup form share one continuous panel.
 
 **Key Characteristics:**
 
@@ -83,7 +85,7 @@ Use Figtree Variable throughout. Display type and the plan price share the heavi
 
 ## Layout
 
-Center the content within 1320px. The three benefit columns use a 4vw gap. The pricing panel spans up to 1160px with equal halves. At 1000px and below the product tag widens to 42%. At 760px and below, use 5% hero gutters, place the full-width tag over the photograph’s lower edge, stack both grids and retain only the header signup action beside the wordmark.
+Center the content within 1320px. The three benefit columns use a fluid gap from 20px to 36px. The pricing panel spans up to 1160px with equal halves. At 1000px and below the product tag widens to 42%. At 760px and below, use 5% hero gutters, place the full-width tag over the photograph’s lower edge, stack both grids and retain only the header signup action beside the wordmark.
 
 ## Elevation & Depth
 
@@ -103,5 +105,5 @@ Round the outside of the pricing panel and keep its internal seam straight. Give
 
 - **Do** keep the product texture legible against the blue backdrop.
 - **Do** check language changes and form errors at 390px.
-- **Don't** let the demo cart compete visually with signup.
+- **Don't** add a separate cart caption to the translation example.
 - **Don't** animate the entire tag when only its copy changes.
