@@ -1,6 +1,6 @@
 # Versalo landing page
 
-Read [PRODUCT.md](PRODUCT.md) before making product or copy decisions. Keep project instructions and landing page copy in English. Use Impeccable for design work. Run its `context` command from the repository root once per design session and follow the applicable workflow. Preserve any existing Lerd environment instructions when updating this file.
+Read [PRODUCT.md](PRODUCT.md) before making product or copy decisions. Keep project instructions in English. Maintain English (default), Brazilian Portuguese, Spanish and French across all page content and metadata. Use Impeccable for design work. Run its `context` command from the repository root once per design session and follow the applicable workflow. Preserve any existing Lerd environment instructions when updating this file.
 
 ## Stack
 
@@ -9,9 +9,9 @@ Use Astro with React. Prefer static Astro markup for page content and hydrate Re
 ## Page requirements
 
 - Build one responsive page for Shopify store owners. Explain that Versalo translates Shopify stores into 30 languages in one click.
-- Use exactly one H1 with the exact text `Sell in 30 languages by Friday`. Preserve capitalization and omit trailing punctuation. Allow natural wrapping.
-- Write exactly three distinct benefit blocks in original English. Connect each benefit to the translation capability and a concrete merchant need. Avoid unsupported features, guarantees, testimonials, and metrics.
-- Show one pricing card for **Starter** with the visible price **$19/month**. Keep signup on the same page.
+- Use one H1 per page. In English, use the exact text `Sell in 30 languages by Friday`. Preserve capitalization and omit trailing punctuation. Allow natural wrapping.
+- Write exactly three distinct benefit blocks with original copy in each locale. Connect each benefit to the translation capability and a concrete merchant need. Avoid unsupported features, guarantees, testimonials, and metrics.
+- Show one pricing card for **Starter** with the visible price **$19/month** in English. Translate the billing interval in each locale. Keep signup on the same page.
 
 ## Signup and analytics
 

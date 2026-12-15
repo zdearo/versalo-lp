@@ -75,6 +75,7 @@ nav,
   align-items: center;
 }
 header {
+  z-index: 2;
   position: relative;
   justify-content: space-between;
   padding: 2.25cqw 3.35cqw 0;
@@ -401,7 +402,7 @@ button:disabled {
   nav {
     font-size: 15px;
   }
-  nav a:not(.outline) {
+  nav > a:not(.outline) {
     display: none;
   }
   nav .outline {
@@ -498,5 +499,54 @@ footer a,
   }
   .languages button {
     padding: 0.25em 0.45em;
+  }
+}
+
+:lang(fr) h1 {
+  font-size: 7.15cqw;
+}
+:lang(es) h1 {
+  font-size: 7.7cqw;
+}
+html:not([lang="en"]) .pitch p {
+  font-size: max(18px, 1.9cqw);
+}
+.languages strong {
+  line-height: 1.08;
+}
+.languages button {
+  min-width: 40px;
+  padding-inline: 0.5em;
+}
+@media (max-width: 760px) {
+  :lang(fr) h1 {
+    font-size: 15.25cqw;
+  }
+  :lang(es) h1 {
+    font-size: 16.4cqw;
+  }
+  html:not([lang="en"]) .pitch p {
+    font-size: clamp(16px, 5cqw, 25px);
+  }
+  header .brand {
+    font-size: clamp(21px, 6.5cqw, 28px);
+  }
+  nav {
+    gap: 3cqw;
+  }
+  nav .outline {
+    padding: 0.5em 0.7em;
+  }
+  .languages button {
+    min-width: 38px;
+  }
+}
+@media (max-width: 360px) {
+  nav .outline svg {
+    display: none;
+  }
+  .languages button {
+    min-width: 34px;
+    padding-inline: 0.35em;
   }
 }

@@ -1,0 +1,129 @@
+---
+import {
+  languages,
+  locales,
+  copy,
+  pagePath,
+  type Locale,
+} from "../lib/locales";
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<details class="picker">
+  <summary aria-label={copy[locale].selector + " · " + languages[locale]}>
+    <svg
+      viewBox="0 0 24 24"
+      width="20"
+      height="20"
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+    >
+      <circle cx="12" cy="12" r="10" />
+      <ellipse cx="12" cy="12" rx="4.5" ry="10" />
+      <path d="M2 12h20" />
+    </svg>
+    {locale.toUpperCase()}
+    <svg
+      width="12"
+      height="8"
+      viewBox="0 0 12 8"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      aria-hidden="true"
+    >
+      <path d="m1 1 5 5 5-5" />
+    </svg>
+  </summary>
+  <div>
+    {locales.map((code) => (
+      <a
+        lang={copy[code].lang}
+        hreflang={copy[code].lang}
+        href={pagePath(code)}
+        aria-current={code === locale ? "page" : undefined}
+      >
+        {languages[code]}
+      </a>
+    ))}
+  </div>
+</details>
+<script>
+  const picker = document.querySelector<HTMLDetailsElement>(".picker")!;
+  function dismiss(event: Event) {
+    if (event.target instanceof Node && !picker.contains(event.target))
+      picker.open = false;
+  }
+  document.addEventListener("click", dismiss);
+  document.addEventListener("focusin", dismiss);
+  picker.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      picker.open = false;
+      picker.querySelector("summary")?.focus();
+    }
+  });
+</script>
+<style>
+  details {
+    position: relative;
+  }
+  summary {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:focus-visible {
+    outline: 3px solid #cb4300;
+    outline-offset: 3px;
+  }
+  details[open] summary svg:last-child {
+    transform: rotate(180deg);
+  }
+  div {
+    position: absolute;
+    top: calc(100% + 5px);
+    right: -12px;
+    min-width: 164px;
+    background: white;
+    padding: 6px;
+    border-radius: 14px;
+    border: 1px solid var(--ink);
+  }
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px;
+    min-height: 44px;
+    border-radius: 9px;
+  }
+  a:hover {
+    background: var(--sky);
+  }
+  a[aria-current] {
+    background: var(--ink);
+    color: white;
+  }
+  a[aria-current]::after {
+    content: "✓";
+  }
+  @media (max-width: 360px) {
+    summary svg:first-child {
+      display: none;
+    }
+    div {
+      right: -40px;
+    }
+  }
+</style>

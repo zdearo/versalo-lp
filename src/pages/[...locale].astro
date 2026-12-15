@@ -9,30 +9,50 @@ import Demo from "../components/Demo";
 import "@fontsource-variable/figtree";
 import "../style.css";
 
-const canonical = new URL(import.meta.env.BASE_URL, Astro.site);
-const title = "Versalo | One-click Shopify translation in 30 languages";
-const description =
-  "Translate your Shopify store into 30 languages in one click with Versalo. Try a product translation and sign up for Starter at $19/month.";
+import LanguagePicker from "../components/LanguagePicker.astro";
+import { copy, locales, localePath, type Locale } from "../lib/locales";
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({
+    params: { locale: locale === "en" ? undefined : locale },
+    props: { locale },
+  }));
+}
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = copy[locale];
+const { title, description, headline, intro } = t;
+const canonical = new URL(localePath(locale), Astro.site);
+const root = Astro.site!;
 const mark = import.meta.env.BASE_URL + "mark.svg";
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={t.lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {locales.map((code) => (
+      <link
+        rel="alternate"
+        hreflang={copy[code].lang}
+        href={new URL(localePath(code), Astro.site)}
+      />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={root} />
+    <meta property="og:locale" content={t.og} />
     <link rel="icon" href={mark} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL("versalo.jpg", canonical)} />
-    <meta
-      property="og:image:alt"
-      content="Versalo translates an orange crescent bag listing into French."
-    />
+    <meta property="og:image" content={new URL("versalo.jpg", root)} />
+    <meta property="og:image:alt" content={t.imageAlt} />
     <meta property="og:url" content={canonical} />
   </head>
   <body>
@@ -45,7 +65,7 @@ const mark = import.meta.env.BASE_URL + "mark.svg";
             format="webp"
             quality={87}
             loading="eager"
-            alt="Orange crescent bag"
+            alt={t.bag}
             fetchpriority="high"
           />
           <header>
@@ -54,36 +74,42 @@ const mark = import.meta.env.BASE_URL + "mark.svg";
               Versalo
             </a>
             <nav>
-              <a href="#benefits">Benefits</a>
-              <a href="#pricing">Pricing</a>
+              <a href="#benefits">{t.benefits}</a>
+              <a href="#pricing">{t.pricing}</a>
+              <LanguagePicker locale={locale} />
               <a class="outline" href="#signup">
-                Get started <Arrow angle={-45} />
+                {t.start} <Arrow angle={-45} />
               </a>
             </nav>
           </header>
           <div class="pitch">
             <h1>
-              Sell in 30 <br />
-              languages <br />
-              by Friday
+              {headline[0]} <br />
+              {headline[1]} <br />
+              {headline[2]}
             </h1>
             <p>
-              Translate your Shopify store <br />
-              into 30 languages in one click.
+              {intro[0]} <br />
+              {intro[1]}
             </p>
             <div class="action">
               <a class="cta" href="#signup">
-                Get started <Arrow />
+                {t.start} <Arrow />
               </a>{" "}
-              $19/month
+              $19{t.month}
             </div>
           </div>
-          <Demo client:load />
+          <Demo
+            client:load
+            locale={locale}
+            label={t.demo}
+            storefront={t.storefront}
+          />
         </div>
       </div>
-      <Benefits />
-      <Pricing />
+      <Benefits t={t} />
+      <Pricing t={t} />
     </main>
-    <Footer />
+    <Footer t={t} />
   </body>
 </html>

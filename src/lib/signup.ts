@@ -1,8 +1,8 @@
 export function validate(name: string, email: string) {
-  const errors: { name?: string; email?: string } = {};
-  if (!name.trim()) errors.name = "Enter your name.";
+  const errors: { name?: "missingName"; email?: "missingEmail" | "invalidEmail" } = {};
+  if (!name.trim()) errors.name = "missingName";
   const address = email.trim();
-  if (!address) errors.email = "Enter your email address.";
+  if (!address) errors.email = "missingEmail";
   else if (
     address.length > 254 ||
     address.indexOf("@") > 64 ||
@@ -10,7 +10,7 @@ export function validate(name: string, email: string) {
       address,
     )
   ) {
-    errors.email = "Use a valid email, like alex@example.com.";
+    errors.email = "invalidEmail";
   }
   return errors;
 }

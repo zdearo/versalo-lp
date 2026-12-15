@@ -5,9 +5,9 @@ export default defineConfig({
   webServer: {
     command:
       "npm run build && npm run preview -- --ignore-lock --host 127.0.0.1 --port 44328",
-    url: "http://127.0.0.1:44328/versalo-lp/",
+    url: "http://127.0.0.1:44328/",
   },
-  use: { baseURL: "http://127.0.0.1:44328/versalo-lp/" },
+  use: { baseURL: "http://127.0.0.1:44328/" },
   projects: [
     {
       name: "phone",

@@ -85,7 +85,7 @@ Use Figtree Variable throughout. Display type and the plan price share the heavi
 
 ## Layout
 
-Center the content within 1320px. The three benefit columns use a fluid gap from 20px to 36px. The pricing section pairs two equal columns within 1120px. On smaller screens the price comes first. At 1000px and below the product tag widens to 42%. At 760px and below, use 5% hero gutters, place the full-width tag over the photograph’s lower edge, stack both grids and retain only the header signup action beside the wordmark.
+Center the content within 1320px. The three benefit columns use a fluid gap from 20px to 36px. The pricing section pairs two equal columns within 1120px. On smaller screens the price comes first. At 1000px and below the product tag widens to 42%. At 760px and below, use 5% hero gutters, place the full-width tag over the photograph’s lower edge, stack both grids and keep the language picker and signup action beside the wordmark.
 
 ## Elevation & Depth
 

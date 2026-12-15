@@ -1,19 +1,10 @@
 ---
+import type { Copy } from "../lib/locales";
+interface Props {
+  t: Copy;
+}
+const { t } = Astro.props;
 import Arrow from "./Arrow.astro";
-const questions = [
-  [
-    "How does Versalo work?",
-    "Write your listings in Shopify, then use Versalo to translate your storefront in one click. Shoppers can read product details and cart buttons in their language.",
-  ],
-  [
-    "Does Starter include all 30 languages?",
-    "Yes. The $19 monthly price covers all 30 languages.",
-  ],
-  [
-    "Can I see a translation before I sign up?",
-    "Yes. Switch between English, French and Spanish in the sample storefront to see the product name, description and cart button change.",
-  ],
-];
 ---
 
 <footer>
@@ -28,21 +19,21 @@ const questions = [
           Versalo
         </a>
         <p>
-          One Shopify store.
+          {t.tagline[0]}
           <br />
-          30 ways to say hello.
+          {t.tagline[1]}
         </p>
       </div>
-      <div class="links" role="navigation" aria-label="Footer">
-        <h2>Explore</h2>
-        <a href="#translation">Try a translation</a>
-        <a href="#benefits">Benefits</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#signup">Sign up</a>
+      <div class="links" role="navigation" aria-label={t.footer}>
+        <h2>{t.explore}</h2>
+        <a href="#translation">{t.demo}</a>
+        <a href="#benefits">{t.benefits}</a>
+        <a href="#pricing">{t.pricing}</a>
+        <a href="#signup">{t.signup}</a>
       </div>
       <section aria-labelledby="questions">
-        <h2 id="questions">Common questions</h2>
-        {questions.map(([question, answer]) => (
+        <h2 id="questions">{t.faq}</h2>
+        {t.questions.map(([question, answer]) => (
           <details>
             <summary>
               {question}
@@ -66,7 +57,7 @@ const questions = [
     <div class="bottom">
       <small>© {new Date().getFullYear()} Versalo</small>
       <a href="#top">
-        Back to top <Arrow angle={-90} />
+        {t.back} <Arrow angle={-90} />
       </a>
     </div>
   </div>

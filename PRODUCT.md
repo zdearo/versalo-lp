@@ -22,6 +22,10 @@ Versalo translates Shopify stores into 30 languages in one click. The landing pa
 
 The core promise combines Shopify store translation, 30 languages, and a single action. Preserve the exact English headline “Sell in 30 languages by Friday” without adding a delivery guarantee.
 
+## Languages
+
+English is the default at the site root. The header links to Brazilian Portuguese, Spanish and French at `pt/`, `es/` and `fr/`. Each storefront example starts in the current language. Its controls change only the sample listing. The benefit illustrations deliberately show multilingual examples.
+
 ## Operating Context
 
 Merchants can review the offer and complete signup on a single web page, including on a phone with a 390 CSS pixel viewport. The page must fit without horizontal scrolling.

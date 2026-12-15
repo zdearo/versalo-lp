@@ -151,3 +151,58 @@ test("mobile content fits the viewport through language and FAQ changes", async 
     390,
   );
 });
+
+test("page language controls copy, links, metadata, demo and signup", async ({
+  page,
+  baseURL,
+}) => {
+  await page.goto("./", { waitUntil: "networkidle" });
+  const picker = page.locator(".picker");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await picker.locator("summary").press("Enter");
+  await picker.locator("summary").press("Escape");
+  await expect(picker.locator("a").first()).toBeHidden();
+  for (const [lang, path, name, invalid, success] of [
+    ["pt-BR", "pt/", "Nome", "Digite um e-mail válido", "Seu cadastro"],
+    ["es", "es/", "Nombre", "Escribe un correo válido", "Tu registro"],
+    ["fr", "fr/", "Nom", "Saisissez une adresse valide", "Votre inscription"],
+    ["en", "", "Name", "Use a valid email", "Your Starter signup"],
+  ]) {
+    await picker.locator("summary").click();
+    await picker.locator('a[lang="' + lang + '"]').click();
+    await expect(page).toHaveURL(new URL(path, baseURL).href);
+    await expect(page.locator("html")).toHaveAttribute("lang", lang);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      "https://versalo.982293238.xyz/" + path,
+    );
+    await expect(page.locator("link[hreflang]")).toHaveCount(5);
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
+      "content",
+      await page.title(),
+    );
+    await expect(page.locator('label[for="name"]')).toHaveText(name);
+    await expect(page.locator(".example")).toHaveAttribute(
+      "lang",
+      lang.slice(0, 2),
+    );
+    await page.locator("#name").fill("Alex");
+    await page.locator("#email").fill("invalid");
+    await page.locator("form button").click();
+    await expect(page.locator("#email-error")).toContainText(invalid);
+    expect(
+      await page.evaluate(() => Reflect.get(window, "dataLayer")),
+    ).toBeUndefined();
+    await page.locator("#email").fill("alex@example.com");
+    await page.locator("form button").click();
+    await expect(page.getByRole("status")).toContainText(success);
+    expect(await page.evaluate(() => Reflect.get(window, "dataLayer"))).toEqual(
+      [{ event: "generate_lead", plan: "starter" }],
+    );
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth === innerWidth,
+      ),
+    ).toBe(true);
+  }
+});

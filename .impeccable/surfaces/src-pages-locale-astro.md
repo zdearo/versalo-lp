@@ -1,7 +1,7 @@
 ---
 version: 1
-slug: "src-pages-index-astro"
-primary_target: "src/pages/index.astro"
+slug: "src-pages-locale-astro"
+primary_target: "src/pages/[...locale].astro"
 related_targets: []
 ---
 

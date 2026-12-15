@@ -1,13 +1,13 @@
 ---
+import type { Copy } from "../lib/locales";
+interface Props {
+  t: Copy;
+}
+const { t } = Astro.props;
 import Signup from "./Signup";
-const features = [
-  "One-click Shopify store translation",
-  "30 languages in one plan",
-  "Product listings and cart buttons",
-];
 ---
 
-<section id="pricing" aria-label="Pricing">
+<section id="pricing" aria-label={t.pricing}>
   <div class="plan">
     <div class="offer">
       <h2>Starter</h2>
@@ -34,11 +34,11 @@ const features = [
           />
         </svg>
         <p class="price">
-          $19<span>/month</span>
+          $19<span>{t.month}</span>
         </p>
       </div>
       <ul>
-        {features.map((feature) => (
+        {t.features.map((feature) => (
           <li>
             <svg
               width="21"
@@ -58,7 +58,7 @@ const features = [
         ))}
       </ul>
     </div>
-    <Signup client:load />
+    <Signup text={t.form} client:load />
   </div>
 </section>
 <style>

@@ -1,7 +1,8 @@
+import type { Copy } from "../lib/locales";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { trackSignup, validate } from "../lib/signup";
 
-export default function Signup() {
+export default function Signup({ text }: { text: Copy["form"] }) {
   const done = useRef(false);
   const [success, setSuccess] = useState(false);
   const [errors, setErrors] = useState<ReturnType<typeof validate>>({});
@@ -31,15 +32,13 @@ export default function Signup() {
 
   return (
     <div id="signup">
-      <h3>{success ? "Thanks for signing up!" : "Sign up for Starter"}</h3>
-      <div role="status">{success && "Your Starter signup is complete."}</div>
+      <h3>{success ? text.thanks : text.heading}</h3>
+      <div role="status">{success && text.success}</div>
       {!success && (
         <form ref={fields} method="post" noValidate onSubmit={submit}>
           {(["name", "email"] as const).map((field) => (
             <div key={field}>
-              <label htmlFor={field}>
-                {field === "name" ? "Name" : "Email"}
-              </label>
+              <label htmlFor={field}>{text[field]}</label>
               <input
                 id={field}
                 type={field === "email" ? "email" : "text"}
@@ -57,12 +56,12 @@ export default function Signup() {
                 }}
               />
               <p className="error" id={field + "-error"} aria-live="polite">
-                {errors[field]}
+                {errors[field] && text[errors[field]]}
               </p>
             </div>
           ))}
           <button type="submit" disabled={!ready} className="cta">
-            Get started{" "}
+            {text.submit}{" "}
             <svg
               width="1em"
               height="1em"

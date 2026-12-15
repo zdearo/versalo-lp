@@ -8,6 +8,13 @@ const examples = {
     "Add to cart",
     "Added to cart",
   ],
+  pt: [
+    "Português",
+    "Bolsa meia-lua",
+    "Náilon leve, alça ajustável.",
+    "Adicionar ao carrinho",
+    "Adicionado ao carrinho",
+  ],
   fr: [
     "Français",
     "Sac croissant",
@@ -26,12 +33,20 @@ const examples = {
 
 type Language = keyof typeof examples;
 
-export default function Demo() {
-  const [language, select] = useState<Language>("fr");
+export default function Demo({
+  locale,
+  label,
+  storefront,
+}: {
+  locale: Language;
+  label: string;
+  storefront: string;
+}) {
+  const [language, select] = useState<Language>(locale);
   const [added, setAdded] = useState(false);
   const [, name, detail, buy, confirmation] = examples[language];
   return (
-    <section id="translation" className="tag" aria-label="Example storefront">
+    <section id="translation" className="tag" aria-label={storefront}>
       <svg
         className="curl"
         viewBox="0 0 90 90"
@@ -44,7 +59,7 @@ export default function Demo() {
         <path d="M78 88Q74 42 10 9M13 29 9 8l22 1" />
       </svg>
       <div className="languages">
-        <strong>Try a translation</strong>
+        <strong>{label}</strong>
         {(Object.keys(examples) as Language[]).map((key) => (
           <button
             key={key}

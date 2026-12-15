@@ -1,10 +1,15 @@
 ---
+import type { Copy } from "../lib/locales";
+interface Props {
+  t: Copy;
+}
+const { t } = Astro.props;
 import { Image } from "astro:assets";
 import bag from "../../assets/plates/bag.png";
 ---
 
 <section id="benefits" class="wrap">
-  <h2>Your store, in their words</h2>
+  <h2>{t.heading}</h2>
   <div class="benefits">
     <article>
       <div class="visual names">
@@ -12,22 +17,16 @@ import bag from "../../assets/plates/bag.png";
         <span lang="fr">Sac croissant</span>
         <span lang="es">Bolso media luna</span>
       </div>
-      <h3>One listing, 30 languages</h3>
-      <p>
-        Write your listings once in Shopify. Versalo translates your whole
-        catalog in one click.
-      </p>
+      <h3>{t.blocks[0][0]}</h3>
+      <p>{t.blocks[0][1]}</p>
     </article>
     <article>
       <div class="visual detail">
         <Image src={bag} format="webp" quality={87} alt="" loading="lazy" />
         <span lang="es">Correa ajustable</span>
       </div>
-      <h3>Answer “Will it fit?”</h3>
-      <p>
-        A shopper in Madrid can see that the strap adjusts without leaving your
-        product page to look up a word.
-      </p>
+      <h3>{t.blocks[1][0]}</h3>
+      <p>{t.blocks[1][1]}</p>
     </article>
     <article>
       <div class="visual purchase">
@@ -55,11 +54,8 @@ import bag from "../../assets/plates/bag.png";
           />
         </svg>
       </div>
-      <h3>Make the next click clear</h3>
-      <p>
-        If shoppers browse in French, they can add the bag to their cart in
-        French, too.
-      </p>
+      <h3>{t.blocks[2][0]}</h3>
+      <p>{t.blocks[2][1]}</p>
     </article>
   </div>
 </section>

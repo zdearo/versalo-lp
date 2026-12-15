@@ -5,6 +5,5 @@ export default defineConfig({
   integrations: [react()],
   devToolbar: { enabled: false },
   output: 'static',
-  site: 'https://zdearo.github.io',
-  base: '/versalo-lp/',
+  site: 'https://versalo.982293238.xyz',
 });
