@@ -1,0 +1,16 @@
+---
+version: 1
+slug: "src-pages-index-astro"
+primary_target: "src/pages/index.astro"
+related_targets: []
+---
+
+# Versalo storefront
+Mode: Persuade. Show Shopify merchants one interactive sample in three languages before Starter signup.
+## Direction contract
+THESIS: The storefront itself demonstrates translation.
+OWN-WORLD: Sky blue sweep, folded navy V, outsized grotesk, vivid orange nylon, white swing tag.
+STORY: Switch the language, read the three benefits, register for Starter.
+FIRST VIEWPORT: Three heavy lines on the left meet an oversized sling bag on the right. The price sits beside Get started. A white caption crosses the bag. A language switch wipes the example text into place while the price stays still.
+FORM: Editorial storefront, first choice, edd294e5. User delegated composition.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

@@ -1,0 +1,131 @@
+---
+import bag from "../../assets/plates/bag.png";
+import { Image } from "astro:assets";
+import Arrow from "../components/Arrow.astro";
+import Signup from "../components/Signup";
+import Demo from "../components/Demo";
+import "@fontsource-variable/figtree";
+import "../style.css";
+
+const canonical = new URL(import.meta.env.BASE_URL, Astro.site);
+const title = "Versalo | One-click Shopify translation in 30 languages";
+const description =
+  "Translate your Shopify store into 30 languages in one click with Versalo. Try a product translation and sign up for Starter at $19/month.";
+const mark = import.meta.env.BASE_URL + "mark.svg";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={mark} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL("versalo.jpg", canonical)} />
+    <meta
+      property="og:image:alt"
+      content="Versalo translates an orange crescent bag listing into French."
+    />
+    <meta property="og:url" content={canonical} />
+  </head>
+  <body>
+    <main>
+      <div class="sky" id="top">
+        <div class="hero">
+          <Image
+            class="bag"
+            src={bag}
+            format="webp"
+            quality={87}
+            loading="eager"
+            alt="Orange crescent bag"
+            fetchpriority="high"
+          />
+          <header>
+            <a class="brand" href="#top">
+              <img src={mark} width="68" height="46" alt="" />
+              Versalo
+            </a>
+            <nav>
+              <a href="#benefits">Benefits</a>
+              <a href="#pricing">Pricing</a>
+              <a class="outline" href="#signup">
+                Get started <Arrow angle={-45} />
+              </a>
+            </nav>
+          </header>
+          <div class="pitch">
+            <h1>
+              Sell in 30 <br />
+              languages <br />
+              by Friday
+            </h1>
+            <p>
+              Translate your Shopify store <br />
+              into 30 languages in one click.
+            </p>
+            <div class="action">
+              <a class="cta" href="#signup">
+                Get started <Arrow />
+              </a>{" "}
+              $19/month
+            </div>
+          </div>
+          <Demo client:load />
+        </div>
+      </div>
+      <section id="benefits" class="wrap">
+        <h2>One store, many languages</h2>
+        <div class="benefits">
+          <article>
+            <h3>Write it once</h3>
+            <p>
+              Start with the product copy you already have. One click translates
+              your Shopify store into 30 languages.
+            </p>
+          </article>
+          <article>
+            <h3>Make the details clear</h3>
+            <p>
+              Let shoppers read about fit, materials and care in their own
+              language before they choose.
+            </p>
+          </article>
+          <article>
+            <h3>Keep shopping simple</h3>
+            <p>
+              Give customers familiar words for the next step, from reading a
+              product description to adding it to their cart.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section id="pricing" aria-label="Pricing">
+        <div class="plan">
+          <div class="offer">
+            <h2>Starter</h2>
+            <p class="price">
+              $19<span>/month</span>
+            </p>
+            <p>One-click translation for your Shopify store in 30 languages.</p>
+          </div>
+          <Signup client:load />
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a class="brand" href="#top">
+        <img src={mark} width="68" height="46" alt="" />
+        Versalo
+      </a>
+      <a href="#top">
+        Back to top <Arrow angle={-90} />
+      </a>
+    </footer>
+  </body>
+</html>
