@@ -10,18 +10,18 @@ body {
   overflow: clip;
 }
 .hero {
-  max-width: 1536px;
-  aspect-ratio: 1536/892;
+  max-width: 1320px;
+  aspect-ratio: 1320/752;
   position: relative;
   margin: auto;
   container-type: inline-size;
 }
 .bag {
   position: absolute;
-  width: 60%;
+  width: 55%;
   height: auto;
-  right: -2%;
-  top: -4%;
+  right: 0;
+  top: 2%;
   mask-image:
     linear-gradient(90deg, transparent, #000 10%, #000 92%, transparent),
     linear-gradient(transparent, #000 10%, #000 89%, transparent);
@@ -77,10 +77,10 @@ nav,
 header {
   position: relative;
   justify-content: space-between;
-  padding: 1.55cqw 3.35cqw 0;
+  padding: 2.25cqw 3.35cqw 0;
 }
 .brand {
-  font-size: 3.65cqw;
+  font-size: 2.8cqw;
   letter-spacing: -0.04em;
   font-weight: 900;
   gap: 0.25em;
@@ -92,7 +92,7 @@ header {
 }
 nav {
   gap: 3.2cqw;
-  font-size: max(16px, 1.67cqw);
+  font-size: max(16px, 1.35cqw);
   font-weight: 750;
 }
 nav a:hover,
@@ -112,26 +112,26 @@ nav .outline:hover,
 }
 .pitch {
   position: relative;
-  margin: 1.26cqw 0 0 3.3cqw;
+  margin: 4.2cqw 0 0 3.3cqw;
   width: 54%;
 }
 h1 {
-  font-size: 10.95cqw;
-  line-height: 0.91;
+  font-size: 8.45cqw;
+  line-height: 1;
   letter-spacing: -0.051em;
   font-weight: 900;
   margin-left: -0.045em;
 }
 .pitch p {
-  font-size: 2.87cqw;
-  font-weight: 775;
+  font-size: max(21px, 2cqw);
+  font-weight: 700;
   letter-spacing: -0.023em;
-  line-height: 1.06;
+  line-height: 1.2;
   margin: 2.5cqw 0 3.05cqw;
 }
 .action {
   gap: 2.3cqw;
-  font-size: 2.7cqw;
+  font-size: max(19px, 1.8cqw);
   letter-spacing: -0.03em;
   font-weight: 800;
 }
@@ -142,7 +142,7 @@ h1 {
   color: white;
   border-radius: 0.44em;
   line-height: 1;
-  padding: 0.52em 1em;
+  padding: 0.68em 1.15em;
   font-weight: 800;
 }
 .cta svg {
@@ -154,13 +154,13 @@ h1 {
 .tag {
   position: absolute;
   right: 3.35%;
-  bottom: 2%;
+  bottom: 7.5%;
   background: #fff;
-  width: 38.6%;
+  width: 35%;
   box-shadow: 0 1cqw 2.3cqw #0d244538;
-  border-radius: 1.6cqw;
-  padding: 1cqw 2cqw 0.83cqw;
-  font-size: 1.78cqw;
+  border-radius: 1.4cqw;
+  padding: 1.1cqw 1.65cqw;
+  font-size: max(17px, 1.5cqw);
 }
 .curl {
   width: 14%;
@@ -215,11 +215,11 @@ h1 {
 }
 .wrap {
   margin: auto;
-  max-width: 1536px;
-  padding: min(2vw, 31px) min(3.3vw, 51px) min(7vw, 108px);
+  max-width: 1320px;
+  padding: min(5vw, 66px) min(3.3vw, 44px) min(7vw, 108px);
 }
 h2 {
-  font-size: min(5.25vw, 81px);
+  font-size: min(4vw, 54px);
   letter-spacing: -0.04em;
   line-height: 1.04;
   font-weight: 850;
@@ -239,14 +239,14 @@ article {
 }
 h3 {
   font-weight: 820;
-  font-size: clamp(24px, 2.35vw, 36px);
+  font-size: clamp(24px, 2vw, 28px);
   letter-spacing: -0.032em;
   line-height: 1.1;
 }
 article p,
 .offer p:last-child,
 [role="status"] {
-  font-size: clamp(17px, 1.45vw, 22px);
+  font-size: clamp(17px, 1.3vw, 18px);
   line-height: 1.42;
   max-width: 36ch;
   margin-top: 14px;
@@ -274,10 +274,10 @@ article p,
   justify-content: center;
 }
 .offer h2 {
-  font-size: clamp(32px, 3.4vw, 52px);
+  font-size: clamp(32px, 3.1vw, 43px);
 }
 .price {
-  font-size: clamp(80px, 9vw, 140px);
+  font-size: clamp(80px, 7vw, 104px);
   font-weight: 900;
   letter-spacing: -0.055em;
   line-height: 1.1;
@@ -359,7 +359,50 @@ footer .brand {
     }
   }
 }
+@media (min-width: 1001px) {
+  .hero,
+  .wrap,
+  footer {
+    width: 94%;
+  }
+  footer {
+    margin: auto;
+    max-width: 1320px;
+    padding-inline: min(3.3vw, 44px);
+  }
+  .pitch {
+    width: 46%;
+  }
+  .action {
+    gap: 1.8cqw;
+  }
+  .tag {
+    min-width: 355px;
+  }
+  .example p {
+    margin: 0.25em 0 0.7em;
+  }
+  .example button {
+    font-size: max(14px, 0.8em);
+  }
+  .languages button {
+    min-width: 44px;
+  }
+  nav .outline {
+    padding: 0.55em 1.05em;
+  }
+}
 @media (max-width: 1000px) {
+  .pitch {
+    width: 52%;
+  }
+  .bag {
+    width: 57%;
+    right: -1%;
+  }
+  .tag {
+    bottom: 4%;
+  }
   .hero {
     aspect-ratio: 1.59;
   }
@@ -378,6 +421,12 @@ footer .brand {
   }
 }
 @media (max-width: 760px) {
+  .pitch p {
+    font-weight: 775;
+  }
+  .action .cta {
+    padding: 0.52em 1em;
+  }
   .hero {
     aspect-ratio: auto;
     padding: 18px 5% 26px;
